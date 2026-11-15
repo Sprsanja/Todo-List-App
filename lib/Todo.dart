@@ -8,6 +8,17 @@ class Todolist extends StatefulWidget {
 }
 
 class _TodoState extends State<Todolist> {
+  final List<String> task = [];
+  bool showInput = false;
+  final TextEditingController controller = TextEditingController();
+
+  void add_task()
+  {
+    setState(() {
+      task.add(controller.text);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -38,29 +49,75 @@ class _TodoState extends State<Todolist> {
               ),
     ),
               Spacer(),
-              IconButton(onPressed: (){}, icon: Icon(Icons.add)),
+              IconButton(onPressed: (){
+                setState(() {
+                  showInput = !showInput;
+                });
+              }, icon: Icon(Icons.add)),
             ],
           ),
-          Divider(thickness: 2, color: Colors.black,),
-          const TodoBox(),
-        ],
-      )
+          Divider(
+            thickness: 2,
+            color: Colors.black,
+          ),
+
+          if (showInput)
+            TextField(
+              onSubmitted: (value) {
+                add_task();
+
+              },
+              controller: controller,
+              decoration: InputDecoration(
+                hintText: 'Enter your task...',
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+
+          Expanded(child: ListView.builder(
+            itemCount: task.length,
+            itemBuilder: (context, index)
+              {
+                return TodoBox(task: task[index]);
+              }
+          ))
+    ]
+    )
     );
   }
 }
 
-class TodoBox extends StatefulWidget {
-  const TodoBox({super.key});
+class TodoBox extends StatelessWidget {
+  final String task;
+  const TodoBox({super.key,
+  required this.task});
 
-  @override
-  State<TodoBox> createState() => _TodoBoxState();
-}
-
-class _TodoBoxState extends State<TodoBox> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.blue,
+      padding: EdgeInsets.all(15),
+      margin: EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: Colors.blue,
+        boxShadow:
+          [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 5,
+              offset: Offset(0, 3)
+            )
+          ]
+      ),
+      child: Text(
+        task,
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+          fontSize: 20,
+          color: Colors.white,
+        ),
+      ),
     );
   }
 }
