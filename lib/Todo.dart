@@ -79,7 +79,14 @@ class _TodoState extends State<Todolist> {
             itemCount: task.length,
             itemBuilder: (context, index)
               {
-                return TodoBox(task: task[index]);
+                return TodoBox(
+                  task: task[index],
+                  onDelete: (){
+                    setState(() {
+                      task.removeAt(index);
+                    });
+                  },
+                );
               }
           ))
     ]
@@ -88,35 +95,51 @@ class _TodoState extends State<Todolist> {
   }
 }
 
-class TodoBox extends StatelessWidget {
-  final String task;
-  const TodoBox({super.key,
-  required this.task});
+class TodoBox extends StatefulWidget {
+  final VoidCallback onDelete;
+  const TodoBox({
+    super.key,
+    required this.task,
+    required this.onDelete,
+  });
 
+  @override
+  State<TodoBox> createState() => _TodoBoxState();
+  final String task;
+}
+
+class _TodoBoxState extends State<TodoBox>{
+  bool isComplete = false;
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(15),
       margin: EdgeInsets.all(5),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        color: Colors.blue,
-        boxShadow:
+          borderRadius: BorderRadius.circular(12),
+          color: Colors.blue,
+          boxShadow:
           [
             BoxShadow(
-              color: Colors.black12,
-              blurRadius: 5,
-              offset: Offset(0, 3)
+                color: Colors.black12,
+                blurRadius: 5,
+                offset: Offset(0, 3)
             )
           ]
       ),
-      child: Text(
-        task,
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
-          fontSize: 20,
-          color: Colors.white,
-        ),
+      child: Row(
+        children: [
+          Checkbox(value: isComplete, onChanged: (value){
+            setState(() {
+              if (value == true)
+                {
+                  widget.onDelete();
+                }
+            });
+          }),
+
+          Text(widget.task)
+        ],
       ),
     );
   }
