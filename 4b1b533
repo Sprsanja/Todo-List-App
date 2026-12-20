@@ -1,0 +1,9 @@
+* [33m4b1b533[m[33m ([m[1;36mHEAD[m[33m)[m Fix code, Add a ListView
+* [33mfcc5fbc[m[33m ([m[1;31morigin/main[m[33m)[m Correct typos and improve formatting in Home widget
+* [33mde37da7[m Update home.dart
+[31m|[m * [33m704add9[m[33m ([m[1;32mmain[m[33m)[m fix code, make the add button fuctional
+[31m|[m * [33m9caf09e[m Fix code, Add a ListView
+[31m|[m[31m/[m  
+* [33ma5e880a[m added checkboxs that delete task when clicked
+* [33mdc6755b[m worked on todo list UI
+* [33m772ece8[m worked on todo page layout
