@@ -53,6 +53,24 @@ class _HomeState extends State<Home> {
                           hintText: "Enter task name",
                         ),
                       ),
+                      actions: [
+                        TextButton(onPressed: (){
+                          String taskName = controller.text;
+
+                          TodoTask newTask = TodoTask(title: taskName);
+                          setState(() {
+                            tasks.add(newTask);
+                          });
+
+                        }, child:
+                        Text(
+                          "Save",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        )
+                        )
+                      ],
                     );
                   },
                 );
