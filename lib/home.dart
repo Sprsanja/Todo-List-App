@@ -26,6 +26,7 @@ class _HomeState extends State<Home> {
 
     return Scaffold(
         appBar: AppBar(
+          backgroundColor: Colors.orange,
           leading: IconButton(
             onPressed: (){},
             icon: const Icon(Icons.menu),
@@ -60,6 +61,7 @@ class _HomeState extends State<Home> {
                           TodoTask newTask = TodoTask(title: taskName);
                           setState(() {
                             tasks.add(newTask);
+                            Navigator.pop(context);
                           });
 
                         }, child:
@@ -103,7 +105,7 @@ class _HomeState extends State<Home> {
                       ),
                     ),
                     SizedBox(
-                      height: 400,
+                      height: 300,
                       child: ListView.builder(
                         itemCount: tasks.length,
                         itemBuilder: (context, index) {
@@ -113,7 +115,7 @@ class _HomeState extends State<Home> {
                               vertical: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.grey.shade200,
+                              color: Colors.orange,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Row(
@@ -133,6 +135,27 @@ class _HomeState extends State<Home> {
                         },
                       ),
                     ),
+                    Text(
+                      "Finished Task",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 22,
+                        color: Colors.black,
+                      ),
+                    ),
+                    Text(
+                      "Completed task: ",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                        color: Colors.black87,
+                      ),
+                    ),
+
+                    SizedBox(
+                      height: 250,
+                    )
+
                   ],
                 ),
               ),
