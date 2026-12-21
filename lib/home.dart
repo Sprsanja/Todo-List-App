@@ -24,9 +24,18 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
 
+    final uncompletedTasks = tasks
+        .where((task) => !task.isComplete)
+        .toList();
+
+    final completedTasks = tasks
+        .where((task) => task.isComplete)
+        .toList();
+
     return Scaffold(
+      backgroundColor: Color(0xFF171717),
         appBar: AppBar(
-          backgroundColor: Colors.orange,
+          backgroundColor: Color(0xFFB94E20),
           leading: IconButton(
             onPressed: (){},
             icon: const Icon(Icons.menu),
@@ -36,6 +45,7 @@ class _HomeState extends State<Home> {
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
+              color: Color(0xFFF2F0ED)
             ),
           ),
           actions:[
@@ -95,19 +105,24 @@ class _HomeState extends State<Home> {
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
+                        color: Color(0xFFF2F0ED)
                       ),
                     ),
                     const Text(
                       "Your remaining tasks : ",
                       style: TextStyle(
                         fontSize: 16,
-                        color: Colors.black87,
+                        color: Color(0xFFA3A3A3),
                       ),
                     ),
-                    SizedBox(
+                    Container(
                       height: 300,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(13),
+                        color: Color(0xFFB94E20),
+                      ),
                       child: ListView.builder(
-                        itemCount: tasks.length,
+                        itemCount: uncompletedTasks.length,
                         itemBuilder: (context, index) {
                           return Container(
                             margin: const EdgeInsets.symmetric(
@@ -115,20 +130,20 @@ class _HomeState extends State<Home> {
                               vertical: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.orange,
+                              color: Color(0xFFE87532),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Row(
                               children: [
                                 Checkbox(
-                                  value: tasks[index].isComplete,
+                                  value: uncompletedTasks[index].isComplete,
                                   onChanged: (value) {
                                     setState(() {
-                                      tasks[index].isComplete = value!;
+                                      uncompletedTasks[index].isComplete = value!;
                                     });
                                   },
                                 ),
-                                Text(tasks[index].title),
+                                Text(uncompletedTasks[index].title),
                               ],
                             ),
                           );
@@ -140,7 +155,7 @@ class _HomeState extends State<Home> {
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 22,
-                        color: Colors.black,
+                        color: Color(0xFFF2F0ED),
                       ),
                     ),
                     Text(
@@ -148,13 +163,48 @@ class _HomeState extends State<Home> {
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
-                        color: Colors.black87,
+                        color: Color(0xFFA3A3A3),
                       ),
                     ),
 
-                    SizedBox(
-                      height: 250,
-                    )
+                Container(
+                  height: 300,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(13),
+                    color: Color(0xFFB94E20),
+                  ),
+
+                      child: ListView.builder(
+                        itemCount: completedTasks.length,
+                        itemBuilder: (context, index) {
+                          return Container(
+                            margin: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Color(0xFFE87532),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Row(
+                              children: [
+                                Checkbox(
+                                  value: true,
+                                  onChanged: (value) {},
+                                ),
+                                Text(
+                                  completedTasks[index].title,
+                                  style: const TextStyle(
+                                    color: Colors.grey,
+                                    decoration: TextDecoration.lineThrough,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+                    ),
 
                   ],
                 ),
