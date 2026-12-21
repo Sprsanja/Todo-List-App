@@ -116,7 +116,7 @@ class _HomeState extends State<Home> {
                       ),
                     ),
                     Container(
-                      height: 300,
+                      height: 250,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(13),
                         color: Color(0xFFB94E20),
@@ -168,7 +168,7 @@ class _HomeState extends State<Home> {
                     ),
 
                 Container(
-                  height: 300,
+                  height: 250,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(13),
                     color: Color(0xFFB94E20),
